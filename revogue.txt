@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REVOGUE</title>
+    <style>
+        body, html {
+            font-family: Garamond, serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        header {
+            background-color: black;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        header input {
+            padding: 8px;
+            width: 300px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: black;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            z-index: 1000;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        section {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            font-size: 24px;
+        }
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+        #home {
+            background: url('home.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+        #shop {
+            background: url('shop.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+        #sell {
+            background: url('sell.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+        #contact {
+            background: url('contact.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+        #shoes{
+            background: url('shoes.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+        .content-box {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        main {
+            padding: 20px;
+        }
+        .product {
+            margin: 20px;
+            padding: 10px;
+            background-color: white;
+            color: black;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            width: 200px;
+            display: inline-block;
+        }
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .button {
+            margin-top: 10px;
+            padding: 10px 15px;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .button:hover {
+            background-color: white;
+            color: black;
+        }
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            color: black;
+            width: 80%;
+            margin: auto;
+        }
+        form input, form textarea, form button {
+            display: block;
+            margin: 10px auto;
+            padding: 10px;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        form button {
+            background-color: #333;
+            color: white;
+            border: none;
+        }
+        form button:hover {
+            background-color: #555;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgb(0, 0, 0);
+            background-color: rgba(0, 0, 0, 0.4); /* Black with opacity */
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        #modal-image {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Buy & Sell Store</h1>
+    <input type="text" id="search" placeholder="Search for products...">
+</header>
+
+<!-- Navigation Bar -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#sell">Sell</a>
+    <a href="#shoes">Shoes</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- Home Section -->
+<section id="home">
+    <div class="content-box">
+        <h1>REVOGUE</h1>
+        <p>Buy and sell clothes, shoes</p>
+    </div>
+</section>
+
+
+<!-- Shop Section -->
+<section id="shop">
+    <div class="content-box">
+        <h1>Shop Our Collection</h1>
+
+        <!-- Product 1 -->
+        <div class="product" data-id="1">
+            <img src="shirt.jpg" alt="Shirt">
+            <h3>Trendy Shirt</h3>
+            <p>Price: $25</p>
+            <a href="#" class="button" onclick="addToCart(1, 'Trendy Shirt', 25)">Buy Now</a>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product" data-id="2">
+            <img src="shoes.jpg" alt="Shoes">
+            <h3>Stylish Shoes</h3>
+            <p>Price: $40</p>
+            <a href="#" class="button" onclick="addToCart(2, 'Stylish Shoes', 40)">Buy Now</a>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product" data-id="3">
+            <img src="https://tse1.mm.bing.net/th?id=OIP.vJ8OO0x98DUNZWjSQSSPhQHaE8&pid=Api&P=0&h=180" alt="Jacket">
+            <h3>Winter Jacket</h3>
+            <p>Price: $60</p>
+            <a href="#" class="button" onclick="addToCart(3, 'Winter Jacket', 60)">Buy Now</a>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product" data-id="4">
+            <img src="https://tse4.mm.bing.net/th?id=OIP.2kUWc99Asq2aWh3XzfLGbAHaFj&pid=Api&P=0&h=180" alt="Dress">
+            <h3>Elegant Dress</h3>
+            <p>Price: $50</p>
+            <a href="#" class="button" onclick="addToCart(4, 'Elegant Dress', 50)">Buy Now</a>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product" data-id="5">
+            <img src="https://tse2.mm.bing.net/th?id=OIP.FWKlCbUvNB_Yk0CtWeGI7gHaJp&pid=Api&P=0&h=180" alt="Hat">
+            <h3>Summer Hat</h3>
+            <p>Price: $15</p>
+            <a href="#" class="button" onclick="addToCart(5, 'Summer Hat', 15)">Buy Now</a>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product" data-id="6">
+            <img src="https://tse1.mm.bing.net/th?id=OIP.TsYesGC79wLv2SASsG1MRAHaFj&pid=Api&P=0&h=180" alt="Watch">
+            <h3>Classic Watch</h3>
+            <p>Price: $120</p>
+            <a href="#" class="button" onclick="addToCart(6, 'Classic Watch', 120)">Buy Now</a>
+        </div>
+        
+    </div>
+</section>
+
+<!-- Sell Section -->
+<section id="sell">
+    <form id="sell-form">
+        <h1>Sell Your Product</h1>
+        <input type="text" id="product-name" placeholder="Product Name" required>
+        <input type="text" id="product-price" placeholder="Price" required>
+        <textarea id="product-description" placeholder="Description" rows="4" required></textarea>
+        <input type="file" id="product-image" required>
+        <button type="submit">Submit</button>
+    </form>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <div class="content-box">
+        <h1>Contact Us</h1>
+        <p>Email: support@Revogue.com</p>
+        <p>Phone: +91-123-456-7890</p>
+        <p>Address: Revogue Vasanth Nagar, Bengaluru</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    &copy; 2025 Revogue. All rights reserved.
+</footer>
+
+<!-- Product Modal -->
+<div id="product-modal" class="modal">
+    <div class="modal-content">
+        <span id="close-modal" class="close">&times;</span>
+        <img id="modal-image" src="" alt="Product Image">
+        <h3 id="modal-name">Product Name</h3>
+        <p id="modal-description">Product Description</p>
+        <p id="modal-price">Price: $</p>
+        <button id="add-to-cart" class="button">Add to Cart</button>
+    </div>
+</div>
+
+<script>
+    // Product Search functionality
+    const searchInput = document.getElementById('search');
+    const productList = document.getElementById('product-list');
+    const products = document.querySelectorAll('.product');
+
+    searchInput.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        products.forEach(product => {
+            const name = product.querySelector('h3').textContent.toLowerCase();
+            if (name.includes(searchTerm)) {
+                product.style.display = 'block';
+            } else {
+                product.style.display = 'none';
+            }
+        });
+    });
+
+    // Modal functionality
+    const modal = document.getElementById('product-modal');
+    const closeModal = document.getElementById('close-modal');
+    const addToCartButton = document.getElementById('add-to-cart');
+
+    const buyButtons = document.querySelectorAll('.button');
+    buyButtons.forEach(button => {
+        button.addEventListener('click', function () {
+            const product = button.closest('.product');
+            const productName = product.querySelector('h3').textContent;
+            const productPrice = product.querySelector('p').textContent;
+            const productDescription = product.querySelector('p').textContent;
+            const productImage = product.querySelector('img').src;
+
+            // Populate modal with product details
+            document.getElementById('modal-name').textContent = productName;
+            document.getElementById('modal-description').textContent = productDescription;
+            document.getElementById('modal-price').textContent = productPrice;
+            document.getElementById('modal-image').src = productImage;
+
+            // Show modal
+            modal.style.display = 'block';
+        });
+    });
+
+    // Close the modal when the close button is clicked
+    closeModal.addEventListener('click', function () {
+        modal.style.display = 'none';
+    });
+
+    // Close the modal if the user clicks outside of it
+    window.addEventListener('click', function (event) {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>
